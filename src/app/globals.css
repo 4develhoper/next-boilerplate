@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #15696f;
+  --color-secondary: #0e5057;
+  --color-accent: #63bdb5;
+  --color-muted: #858585;
+  --color-border: rgba(133, 133, 133, 0.3);
+  --color-dark: #282828;
+  --color-surface: #eef2f0;
+
+  --font-montserrat: var(--font-montserrat);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+    font-family: var(--font-montserrat), "Poppins";
+  }
+
+  .print-report-root,
+  .print-report-root * {
+    visibility: visible;
+  }
+
+  .print-report-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: white;
+  }
+
+  .print-hidden-global {
+    display: none !important;
+  }
+}
