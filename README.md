@@ -38,6 +38,7 @@ L'admin par défaut utilise les variables `SEED_ADMIN_PHONE` / `SEED_ADMIN_PASSW
 
 ```
 src/
+├── proxy.ts                     ← protection des routes (edge, NextAuth)
 ├── app/
 │   ├── (auth)/connexion/        ← login (credentials + Google)
 │   ├── (main)/
@@ -48,13 +49,18 @@ src/
 │       ├── sse/                 ← Server-Sent Events
 │       └── ingest/[...path]/    ← proxy PostHog
 ├── components/
-│   ├── ui/                      ← 12 composants primitifs
+│   ├── ui/
+│   │   ├── spinner.tsx          ← spinner animé (5 tailles, couleurs app)
+│   │   ├── loading-screen.tsx   ← écran de chargement plein-page
+│   │   ├── suspense-wrapper.tsx ← Suspense avec LoadingScreen par défaut
+│   │   └── ...                  ← autres composants primitifs
 │   ├── fields/                  ← inputs avec label + hint
 │   ├── layouts/                 ← auth-layout, page-header
 │   ├── sidebar/                 ← sidebar responsive
 │   └── providers/               ← SSE, PostHog
 ├── lib/
-│   ├── auth.ts                  ← config NextAuth
+│   ├── auth.ts                  ← config NextAuth (JWT 7j, callbacks)
+│   ├── auth.config.ts           ← config edge-compatible (proxy)
 │   ├── get-session.ts           ← getCurrentUserId() server-only
 │   ├── database/
 │   │   ├── drizzle.ts           ← connexion SQLite/Turso
@@ -124,6 +130,7 @@ npm run db:seed            # seeder l'admin
 |---|---|---|
 | `DB_FILE_NAME` | Oui | Chemin SQLite local (ex: `file:./databases/local.db`) |
 | `AUTH_SECRET` | Oui | Secret NextAuth (`npx auth secret`) |
+| `AUTH_URL` | Oui | URL de l'app (ex: `http://localhost:3018`) — fixe les cookies de session |
 | `AUTH_GOOGLE_ID` | Non | Client ID Google OAuth |
 | `AUTH_GOOGLE_SECRET` | Non | Client secret Google OAuth |
 | `TURSO_DATABASE_URL` | Non | URL Turso (prod) |

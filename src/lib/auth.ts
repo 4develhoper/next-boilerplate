@@ -39,7 +39,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    ...authConfig.callbacks,
     async signIn({ account, profile }) {
       if (account?.provider === "google" && profile?.email) {
         const [existing] = await db.select({ id: usersTable.id }).from(usersTable).where(eq(usersTable.email, profile.email)).limit(1);
@@ -73,5 +72,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return session;
     },
   },
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60, // 7 jours
+    updateAge: 24 * 60 * 60, // rafraîchissement toutes les 24h
+  },
 });
