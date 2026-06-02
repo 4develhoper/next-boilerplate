@@ -29,7 +29,7 @@ npm install
 mkdir databases
 
 # 5. Lancer le dev (le schema et le seed admin s'appliquent automatiquement)
-npm run dev
+bun run dev
 ```
 
 L'admin par défaut utilise les variables `SEED_ADMIN_PHONE` / `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_EMAIL` du `.env.local`. Si absentes, les valeurs de fallback sont `0000000000` / `admin1234` / `admin@example.com`.
